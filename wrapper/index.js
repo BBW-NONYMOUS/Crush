@@ -3,12 +3,48 @@ const openHint = document.getElementById("openHint");
 const letterLines = document.querySelectorAll(".line, .signature");
 const flowersRoot = document.getElementById("flowers");
 const bgMusic = document.getElementById("bgMusic");
+const messageLine = document.getElementById("messageLine");
 
 let isOpen = false;
 const MUSIC_VOLUME = 0.45;
 
 if (bgMusic) {
   bgMusic.volume = MUSIC_VOLUME;
+}
+
+function getMessageFromUrl() {
+  const url = new URL(window.location.href);
+  const fromQuery = url.searchParams.get("m");
+  if (fromQuery) {
+    return fromQuery;
+  }
+  if (!url.hash) {
+    return "";
+  }
+  const hash = url.hash.startsWith("#") ? url.hash.slice(1) : url.hash;
+  const params = new URLSearchParams(hash);
+  return params.get("m") || "";
+}
+
+function applyMessageFromUrl() {
+  const message = getMessageFromUrl();
+  if (messageLine) {
+    messageLine.textContent = message
+      ? message
+      : "Scan a QR from the generator to see the message here.";
+  }
+  if (message) {
+    document.title = "You have a message";
+    if (!isOpen) {
+      isOpen = true;
+      document.body.classList.add("open");
+      openBtn.textContent = "Keep this in your heart";
+      if (openHint) {
+        openHint.textContent = "Scroll softly and read it slowly.";
+      }
+      revealText();
+    }
+  }
 }
 
 function revealText() {
@@ -120,3 +156,8 @@ window.addEventListener("resize", () => {
   window.clearTimeout(resizeTimer);
   resizeTimer = window.setTimeout(seedFlowers, 220);
 });
+
+window.addEventListener("hashchange", applyMessageFromUrl);
+window.addEventListener("popstate", applyMessageFromUrl);
+
+applyMessageFromUrl();

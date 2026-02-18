@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NGL QR Messages</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body data-mode="compose">
+    <div class="bg-layer" aria-hidden="true"></div>
+    <main class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">Confess NGL</span>
+          <span class="brand-name">QR Magic</span>
+        </div>
+        <p class="owner">PSITS</p>
+        <p class="subtitle">
+          Write an anonymous note, generate a QR, and let anyone scan to read it.
+        </p>
+      </header>
+
+      <section class="compose" aria-label="Message composer">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Create the message</h2>
+            <span class="pill">Anonymous</span>
+          </div>
+          <p class="hint">Keep it real. Keep it kind. Max 280 characters.</p>
+
+          <label class="field">
+            <span class="field-label">Your NGL-style message</span>
+            <textarea
+              id="messageInput"
+              maxlength="280"
+              rows="6"
+              placeholder="e.g. Not gonna lie, your energy lights up the room."
+            ></textarea>
+          </label>
+
+          <div class="meta">
+            <span id="charCount">0/280</span>
+            <span id="statusText">Ready to create</span>
+          </div>
+
+          <div class="actions">
+            <button id="generateBtn" class="primary">Generate QR</button>
+            <button id="clearBtn" class="ghost">Clear</button>
+          </div>
+
+          <details class="advanced-panel" id="advancedPanel">
+            <summary>Advanced options</summary>
+            <div class="advanced-body">
+              <div class="base-block">
+                <label for="baseUrl">Public base URL for QR</label>
+                <div class="base-row">
+                  <input
+                    id="baseUrl"
+                    type="text"
+                    placeholder="http://192.168.1.5:5500/wrapper/index.html"
+                  />
+                  <button id="useCurrentBtn" class="ghost" type="button">Use current</button>
+                </div>
+                <p class="base-hint" id="baseHint">
+                  Use a hosted URL or LAN IP so phones can open the QR.
+                </p>
+              </div>
+
+              <div class="link-block">
+                <label for="shareLink">Share link</label>
+                <div class="link-row">
+                  <input
+                    id="shareLink"
+                    type="text"
+                    placeholder="Generate to get a shareable link"
+                    readonly
+                  />
+                  <button id="copyBtn" class="ghost" disabled>Copy</button>
+                  <button id="openBtn" class="ghost" disabled>Preview</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </article>
+
+        <article class="panel qr-panel">
+          <div class="qr-frame">
+            <img id="qrImage" alt="QR code preview" />
+            <div id="qrPlaceholder" class="qr-placeholder">QR appears here</div>
+          </div>
+          <div class="preview is-empty">
+            <div class="preview-head">
+              <h3>Magic Message</h3>
+              <button id="previewToggle" class="ghost preview-toggle" type="button" disabled>
+                Reveal
+              </button>
+            </div>
+            <p id="previewText">
+              Your message will preview here after you generate the QR.
+            </p>
+          </div>
+          <div class="actions">
+            <button id="qrOpenBtn" class="ghost" disabled>Open QR</button>
+            <button id="downloadBtn" class="primary" disabled>Download QR</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="viewer" aria-label="Message viewer">
+        <article class="panel viewer-panel">
+          <span class="viewer-tag">NGL Message</span>
+          <h2>Someone sent you this</h2>
+          <p id="viewerText"></p>
+          <p id="viewerMeta" class="viewer-meta"></p>
+          <div class="actions">
+            <button id="newBtn" class="primary">Create your own</button>
+            <button id="copyViewerBtn" class="ghost">Copy message</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -233,6 +233,17 @@ body:not(.open) .envelope:hover {
   line-height: 1.22;
 }
 
+.message-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-meta {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: #a47285;
+}
+
 .line {
   opacity: 0;
   transform: translateY(10px);
