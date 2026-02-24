@@ -1,6 +1,6 @@
 "use strict";
 
-const MAX_LEN = 280;
+const MAX_LEN = 1000;
 const QR_ENDPOINTS = [
   "https://api.qrserver.com/v1/create-qr-code/?size=640x640&data=",
   "https://quickchart.io/qr?size=640&text=",
